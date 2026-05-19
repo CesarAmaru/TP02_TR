@@ -13,11 +13,12 @@ void ExibirHistorico(Posicao *P) {
 
 
 int main(){
+    system("cls");
      Caminho * Messi; 
     Posicao * CRSete; 
     Posicao * Arrascaeta;
 
-    Messi = InicializarCaminho("OLNNNSN", -5, 2); 
+    Messi = InicializarCaminho("", -5, 2); 
  
     CRSete = DeterminarFim(Messi); 
     printf("Posicao final: (%d, %d)\n", CRSete->X, CRSete->Y); 

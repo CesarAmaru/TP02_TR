@@ -6,24 +6,33 @@
 Caminho * InicializarCaminho(const char *Sequencia, int xInicial, int yInicial){
     if (Sequencia == NULL)
     {
-        printf("\nErro ao inicializar caminho!"); return NULL;
+        printf("\nErro ao inicializar caminho!"); 
+        return NULL;
     }
     
     Caminho *cam = (Caminho *) malloc(sizeof(Caminho));
     if (!cam)
     {
-        printf("\nFALHA AO ALOCAR MEMORIA!!!"); return NULL;
+        printf("\nFALHA AO ALOCAR MEMORIA!!!"); 
+        return NULL;
     }
     Posicao *posAtual = (Posicao *) malloc(sizeof(Posicao));
     if (!posAtual)
     {
-        printf("\nFALHA AO ALOCAR MEMORIA!!!"); return NULL;
+        printf("\nFALHA AO ALOCAR MEMORIA!!!"); 
+        return NULL;
     }
     
-    cam->Inicio = NULL; cam->Historico = NULL; cam->Instrucoes = NULL; cam->N = 0;
+    cam->Inicio = NULL; 
+    cam->Historico = NULL; 
+    cam->Instrucoes = NULL; 
+    cam->N = 0;
 
-    posAtual->X = xInicial; posAtual->Y = yInicial; posAtual->Proximo = NULL;
-    cam->Historico = posAtual; cam->Inicio = posAtual;
+    posAtual->X = xInicial; 
+    posAtual->Y = yInicial; 
+    posAtual->Proximo = NULL;
+    cam->Historico = posAtual; 
+    cam->Inicio = posAtual;
 
     Posicao *posVariavel = posAtual;
     Comando *comandos = NULL;
@@ -39,7 +48,8 @@ Caminho * InicializarCaminho(const char *Sequencia, int xInicial, int yInicial){
         Comando *comTemp = (Comando *) malloc(sizeof(Comando));
         if (!comTemp) return NULL;
         
-        comTemp->Direcao = dir; comTemp->Proximo = NULL;
+        comTemp->Direcao = dir; 
+        comTemp->Proximo = NULL;
         if (comandos == NULL)
             cam->Instrucoes = comTemp;
         else 
@@ -47,7 +57,9 @@ Caminho * InicializarCaminho(const char *Sequencia, int xInicial, int yInicial){
         comandos = comTemp;
 
         Posicao *posTemp = (Posicao *) malloc(sizeof(Posicao));
-        posTemp->X = posVariavel->X; posTemp->Y = posVariavel->Y; posTemp->Proximo = NULL;
+        posTemp->X = posVariavel->X; 
+        posTemp->Y = posVariavel->Y; 
+        posTemp->Proximo = NULL;
 
         if (dir == 'N') posTemp->Y +=1;
         if (dir == 'S') posTemp->Y -=1;
