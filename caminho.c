@@ -4,6 +4,11 @@
 #include <math.h>
 
 Caminho * InicializarCaminho(const char *Sequencia, int xInicial, int yInicial){
+    if (Sequencia == NULL)
+    {
+        printf("\nErro ao inicializar caminho!"); return NULL;
+    }
+    
     Caminho *cam = (Caminho *) malloc(sizeof(Caminho));
     if (!cam)
     {
@@ -25,7 +30,11 @@ Caminho * InicializarCaminho(const char *Sequencia, int xInicial, int yInicial){
     
     for (int i = 0; Sequencia[i] != '\0'; i++){
         char dir = Sequencia[i];
-        if (dir != 'N' && dir != 'S' && dir != 'L' && dir != 'O' ) return NULL;
+        if (dir != 'N' && dir != 'S' && dir != 'L' && dir != 'O' ){
+            printf("\nComando \"%c\" invalido! Comandos aceitos: [N, S, L, O]\n", Sequencia[i]);
+            DestruirCaminho(cam);
+            return NULL;
+        } 
 
         Comando *comTemp = (Comando *) malloc(sizeof(Comando));
         if (!comTemp) return NULL;
@@ -107,7 +116,7 @@ int ContarInstrucoes(Caminho * C){
 int CalcularDistanciaTotal(Caminho * C){
     if (C == NULL)
     {
-        printf("ERRO CAMINHO INEXISTENTE - ContarInstrucoes"); return -1;
+        printf("ERRO CAMINHO INEXISTENTE - CalcularDistanciaTotal"); return -1;
     }
 
     return C->N;
