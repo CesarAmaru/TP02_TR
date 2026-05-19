@@ -49,7 +49,6 @@ Caminho * InicializarCaminho(const char *Sequencia, int xInicial, int yInicial){
         posVariavel = posTemp;
 
         cam->N++;
-    
     }
 
     cam->Fim = posVariavel;
@@ -60,6 +59,7 @@ void DestruirCaminho(Caminho * C){
     if (C == NULL){
         printf("\nERRO CAMINHO INEXISTE - DestruirCaminho"); return;
     }
+
     while (C->Historico != NULL)
     {
         Posicao *temp = C->Historico;
@@ -73,8 +73,8 @@ void DestruirCaminho(Caminho * C){
         C->Instrucoes = C->Instrucoes->Proximo;
         free(temp);
     }
+
     free(C);
-    
 }
 
 Posicao * DeterminarFim(Caminho * C){
@@ -82,6 +82,7 @@ Posicao * DeterminarFim(Caminho * C){
     {
         printf("ERRO CAMINHO INEXISTENTE - DeterminarFim"); return NULL;
     }
+
     return C->Fim;
 }
 
@@ -90,6 +91,7 @@ Posicao * HistoricoPosicoes(Caminho * C){
     {
         printf("ERRO CAMINHO INEXISTENTE - HistoricoPosicoes"); return NULL;
     }
+
     return C->Historico;
 }
 
@@ -98,6 +100,7 @@ int ContarInstrucoes(Caminho * C){
     {
         printf("ERRO CAMINHO INEXISTENTE - ContarInstrucoes"); return -1;
     }
+
     return C->N;
 }
 
@@ -106,6 +109,7 @@ int CalcularDistanciaTotal(Caminho * C){
     {
         printf("ERRO CAMINHO INEXISTENTE - ContarInstrucoes"); return -1;
     }
+
     return C->N;
 }
 
@@ -126,8 +130,8 @@ int CalcularDistanciaManhattan(Caminho * C){
     {
         printf("ERRO CAMINHO INEXISTENTE - CalcularDistanciaManhattan"); return -1;
     }
+    
     int N;
-
     N = abs(C->Inicio->X - C->Fim->X) + abs(C->Inicio->Y - C->Fim->Y);
 
     return N;
